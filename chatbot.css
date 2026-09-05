@@ -1,0 +1,188 @@
+#amit-recruiter-chat {
+  --rc-primary: #111827;
+  --rc-accent: #2563eb;
+  --rc-bg: #ffffff;
+  --rc-muted: #6b7280;
+  --rc-border: #e5e7eb;
+  --rc-shadow: 0 20px 60px rgba(0,0,0,.20);
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 999999;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#amit-recruiter-chat * { box-sizing: border-box; }
+
+#amit-chat-toggle {
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 18px;
+  background: var(--rc-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--rc-shadow);
+  transition: transform .2s ease;
+}
+
+#amit-chat-toggle:hover { transform: translateY(-2px); }
+
+.amit-chat-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.14);
+}
+
+#amit-chat-window {
+  position: absolute;
+  right: 0;
+  bottom: 68px;
+  width: 390px;
+  height: 640px;
+  background: var(--rc-bg);
+  border: 1px solid var(--rc-border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--rc-shadow);
+  display: none;
+  flex-direction: column;
+}
+
+#amit-chat-window.open { display: flex; }
+
+.amit-chat-header {
+  padding: 16px 18px;
+  background: var(--rc-primary);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.amit-chat-header-title {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.amit-chat-header-subtitle {
+  display: block;
+  font-size: 11px;
+  opacity: .72;
+  margin-top: 3px;
+}
+
+#amit-chat-close {
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+#amit-chat-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+  background: #f8fafc;
+}
+
+.amit-msg {
+  max-width: 86%;
+  padding: 11px 13px;
+  border-radius: 15px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 10px;
+  white-space: pre-wrap;
+}
+
+.amit-msg.bot {
+  background: white;
+  border: 1px solid var(--rc-border);
+}
+
+.amit-msg.user {
+  margin-left: auto;
+  background: var(--rc-primary);
+  color: white;
+}
+
+.amit-chat-actions {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 9px;
+  border-top: 1px solid var(--rc-border);
+  background: white;
+}
+
+.amit-chat-actions button {
+  flex: 0 0 auto;
+  border: 1px solid #dbe1e8;
+  background: white;
+  border-radius: 999px;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.amit-chat-actions button:hover {
+  border-color: var(--rc-accent);
+  color: var(--rc-accent);
+}
+
+.amit-chat-input {
+  display: flex;
+  border-top: 1px solid var(--rc-border);
+  background: white;
+}
+
+#amit-chat-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 14px;
+  font-size: 13px;
+}
+
+#amit-chat-send {
+  width: 55px;
+  border: 0;
+  background: var(--rc-primary);
+  color: white;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.amit-typing {
+  opacity: .65;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  #amit-recruiter-chat {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  #amit-chat-window {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: 74px;
+    width: auto;
+    height: min(78vh, 680px);
+  }
+
+  .amit-chat-label { display: none; }
+}
