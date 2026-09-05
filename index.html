@@ -206,5 +206,63 @@
 </div></section>
 </main>
 <footer><div class="container">© 2026 Amit Kumar. All Rights Reserved.</div></footer>
+<!-- Amit Recruiter AI Assistant -->
+<link rel="stylesheet" href="chatbot.css">
+
+<div id="amit-recruiter-chat">
+
+  <button id="amit-chat-toggle" aria-label="Open AI Recruiter Assistant">
+    <span class="amit-chat-icon">🤖</span>
+    <span class="amit-chat-label">AI Recruiter Assistant</span>
+  </button>
+
+  <section id="amit-chat-window" aria-label="Amit Recruiter AI Assistant">
+
+    <header class="amit-chat-header">
+      <div>
+        <div class="amit-chat-header-title">Amit's AI Recruiter Assistant</div>
+        <span class="amit-chat-header-subtitle">Ask about skills, projects & role fit</span>
+      </div>
+      <button id="amit-chat-close" aria-label="Close">×</button>
+    </header>
+
+    <div id="amit-chat-messages">
+      <div class="amit-msg bot">
+👋 Hi! I'm Amit's AI Recruiter Assistant.
+
+I can help you quickly understand Amit's:
+• Android experience
+• Kotlin / Java skills
+• Architecture expertise
+• Spring Boot / backend experience
+• AI / GenAI experience
+• Projects
+• Role suitability
+
+What would you like to know?
+      </div>
+    </div>
+
+    <div class="amit-chat-actions">
+      <button data-recruiter-question="Give me a recruiter summary of Amit.">Recruiter Summary</button>
+      <button data-recruiter-question="What are Amit's strongest Android skills?">Android</button>
+      <button data-recruiter-question="Does Amit have Java and Spring Boot experience?">Backend</button>
+      <button data-recruiter-question="Tell me about Amit's AI and GenAI experience.">AI / GenAI</button>
+      <button data-recruiter-question="What projects has Amit worked on?">Projects</button>
+      <button data-recruiter-action="resume">📄 Resume</button>
+      <button data-recruiter-action="contact">📩 Contact</button>
+    </div>
+
+    <div class="amit-chat-input">
+      <input id="amit-chat-input" type="text" autocomplete="off"
+             placeholder="Ask about Amit..." />
+      <button id="amit-chat-send" aria-label="Send">➤</button>
+    </div>
+
+  </section>
+</div>
+
+<script src="chatbot.js"></script>
+  
 </body>
 </html>
